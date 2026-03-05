@@ -1,0 +1,36 @@
+package com.klu.exp2;
+import java.util.*;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+public class App 
+{
+    public static void main( String[] args )
+    {
+    	Scanner sc = new Scanner(System.in);
+        Configuration cfg = new Configuration();
+        cfg.addAnnotatedClass(Bank.class);
+        cfg.configure();
+        SessionFactory factory = cfg.buildSessionFactory();
+        Session session = factory.openSession();
+        Transaction tx = session.beginTransaction();
+        Bank bank1 = new Bank();
+        System.out.println("Enter Account Holder Name: ");
+        bank1.setAccountHolderName(sc.next());
+        System.out.println("Enter Account Type(savings/current): ");
+        bank1.setAccountType(sc.next());
+        System.out.println("Enter Branch Name: ");
+        bank1.setBranchName(sc.next());
+        System.out.println("Enter IFC Code");
+        bank1.setIfscCode(sc.next());
+        System.out.println("Enter a Account Status: ");
+        bank1.setAccountStatus(sc.next());
+        System.out.println("Enter a Current balance: ");
+        bank1.setAccountBalance(sc.nextDouble());
+        session.persist(bank1);
+        tx.commit();
+        session.close();
+        sc.close();
+    }
+}
